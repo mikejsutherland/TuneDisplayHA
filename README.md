@@ -56,8 +56,6 @@ Requires the **ESP-IDF** framework (not Arduino). Developed against ESPHome 2026
 │   ├── project-plan.md              # hardware, power, wiring, status, next steps
 │   ├── troubleshooting.md           # problems hit while building this, and fixes
 │   └── images/                      # wiring diagrams
-└── alternatives/
-    └── ha-side-rendering/           # tried and dropped: resize on Home Assistant instead
 ```
 
 ## Status

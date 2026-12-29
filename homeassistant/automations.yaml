@@ -1,0 +1,53 @@
+# --- Add to automations.yaml (or create via the UI) ---
+#
+# This variant sends the RAW entity_picture URL straight to the ESP32 and
+# lets the on-device http_album_art component do the crop/scale itself —
+# no shell_command, no Pillow, no /config/www hosting step. Simpler HA
+# side, more work on the device side (that's the whole trade-off).
+#
+# Replace `media_player.living_room` with your actual entity id, and
+# `tuneview` with your ESPHome device's slug.
+
+automation:
+  - alias: "TuneView - Update on Play"
+    trigger:
+      - platform: state
+        entity_id: media_player.living_room
+        to: "playing"
+    action:
+      - service: esphome.tuneview_update_display
+        data:
+          url: >-
+            {% set pic = state_attr('media_player.living_room', 'entity_picture') %}
+            {% if pic %}
+              {% if pic.startswith('http') %}{{ pic }}{% else %}http://homeassistant.local:8123{{ pic }}{% endif %}
+            {% endif %}
+
+  - alias: "TuneView - Update on Track Change"
+    trigger:
+      - platform: state
+        entity_id: media_player.living_room
+        attribute: media_content_id
+    condition:
+      - condition: state
+        entity_id: media_player.living_room
+        state: "playing"
+    action:
+      - service: esphome.tuneview_update_display
+        data:
+          url: >-
+            {% set pic = state_attr('media_player.living_room', 'entity_picture') %}
+            {% if pic %}
+              {% if pic.startswith('http') %}{{ pic }}{% else %}http://homeassistant.local:8123{{ pic }}{% endif %}
+            {% endif %}
+
+  - alias: "TuneView - Clear Display on Stop"
+    trigger:
+      - platform: state
+        entity_id: media_player.living_room
+        to:
+          - "paused"
+          - "idle"
+          - "off"
+    action:
+      - service: esphome.tuneview_clear_display

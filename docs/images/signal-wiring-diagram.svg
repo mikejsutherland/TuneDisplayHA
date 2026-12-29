@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="640" viewBox="0 0 680 640" role="img">
+<title>ESP32-S3 to HUB75 panel signal wiring</title>
+<desc>Which ESP32-S3 GPIO connects to which HUB75 connector pin, grouped by colour data, row address, control signals and ground.</desc>
+<style>text{font-family:Helvetica,Arial,sans-serif}.th{font-size:14px;font-weight:500}.ts{font-size:12px;fill:#5E5E5E}</style>
+<rect width="680" height="640" fill="#FFFFFF"/>
+<text class="th" x="110" y="40" text-anchor="middle" fill="#222">ESP32-S3 N8R8</text>
+<text class="th" x="550" y="40" text-anchor="middle" fill="#222">HUB75 connector</text>
+<line x1="180" y1="83" x2="460" y2="83" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="70" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="83" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO4</text>
+<rect x="460" y="70" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="83" text-anchor="middle" dominant-baseline="central" fill="#0C447C">R1</text>
+<line x1="180" y1="117" x2="460" y2="117" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="104" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="117" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO5</text>
+<rect x="460" y="104" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="117" text-anchor="middle" dominant-baseline="central" fill="#0C447C">G1</text>
+<line x1="180" y1="151" x2="460" y2="151" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="138" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="151" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO6</text>
+<rect x="460" y="138" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="151" text-anchor="middle" dominant-baseline="central" fill="#0C447C">B1</text>
+<line x1="180" y1="185" x2="460" y2="185" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="172" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="185" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO7</text>
+<rect x="460" y="172" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="185" text-anchor="middle" dominant-baseline="central" fill="#0C447C">R2</text>
+<line x1="180" y1="219" x2="460" y2="219" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="206" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="219" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO8</text>
+<rect x="460" y="206" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="219" text-anchor="middle" dominant-baseline="central" fill="#0C447C">G2</text>
+<line x1="180" y1="253" x2="460" y2="253" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="240" width="140" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="110" y="253" text-anchor="middle" dominant-baseline="central" fill="#0C447C">GPIO9</text>
+<rect x="460" y="240" width="180" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="550" y="253" text-anchor="middle" dominant-baseline="central" fill="#0C447C">B2</text>
+<line x1="180" y1="287" x2="460" y2="287" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="274" width="140" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="110" y="287" text-anchor="middle" dominant-baseline="central" fill="#633806">GPIO15</text>
+<rect x="460" y="274" width="180" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="550" y="287" text-anchor="middle" dominant-baseline="central" fill="#633806">A</text>
+<line x1="180" y1="321" x2="460" y2="321" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="308" width="140" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="110" y="321" text-anchor="middle" dominant-baseline="central" fill="#633806">GPIO16</text>
+<rect x="460" y="308" width="180" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="550" y="321" text-anchor="middle" dominant-baseline="central" fill="#633806">B</text>
+<line x1="180" y1="355" x2="460" y2="355" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="342" width="140" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="110" y="355" text-anchor="middle" dominant-baseline="central" fill="#633806">GPIO17</text>
+<rect x="460" y="342" width="180" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="550" y="355" text-anchor="middle" dominant-baseline="central" fill="#633806">C</text>
+<line x1="180" y1="389" x2="460" y2="389" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="376" width="140" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="110" y="389" text-anchor="middle" dominant-baseline="central" fill="#633806">GPIO21</text>
+<rect x="460" y="376" width="180" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="550" y="389" text-anchor="middle" dominant-baseline="central" fill="#633806">D (printed GND)</text>
+<line x1="180" y1="423" x2="460" y2="423" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="410" width="140" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="110" y="423" text-anchor="middle" dominant-baseline="central" fill="#633806">GPIO18</text>
+<rect x="460" y="410" width="180" height="26" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="550" y="423" text-anchor="middle" dominant-baseline="central" fill="#633806">E</text>
+<line x1="180" y1="457" x2="460" y2="457" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="444" width="140" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="110" y="457" text-anchor="middle" dominant-baseline="central" fill="#085041">GPIO40</text>
+<rect x="460" y="444" width="180" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="550" y="457" text-anchor="middle" dominant-baseline="central" fill="#085041">LAT</text>
+<line x1="180" y1="491" x2="460" y2="491" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="478" width="140" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="110" y="491" text-anchor="middle" dominant-baseline="central" fill="#085041">GPIO41</text>
+<rect x="460" y="478" width="180" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="550" y="491" text-anchor="middle" dominant-baseline="central" fill="#085041">OE</text>
+<line x1="180" y1="525" x2="460" y2="525" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="512" width="140" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="110" y="525" text-anchor="middle" dominant-baseline="central" fill="#085041">GPIO39</text>
+<rect x="460" y="512" width="180" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="550" y="525" text-anchor="middle" dominant-baseline="central" fill="#085041">CLK</text>
+<line x1="180" y1="559" x2="460" y2="559" stroke="#8A8A8A" stroke-width="1"/>
+<rect x="40" y="546" width="140" height="26" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text class="th" x="110" y="559" text-anchor="middle" dominant-baseline="central" fill="#444441">GND</text>
+<rect x="460" y="546" width="180" height="26" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text class="th" x="550" y="559" text-anchor="middle" dominant-baseline="central" fill="#444441">GND</text>
+<text class="ts" x="40" y="610">The pin printed "GND" between C and CLK is really D (confirmed by a continuity test).</text>
+</svg>

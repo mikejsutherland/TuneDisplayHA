@@ -1,0 +1,13 @@
+# Secrets - never commit
+secrets.yaml
+**/secrets.yaml
+
+# ESPHome build/cache
+.esphome/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store

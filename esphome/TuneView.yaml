@@ -1,0 +1,123 @@
+# TuneView: album art viewer from a Home Assistant media_player on a 64x64 HUB75 panel (ESP32-S3).
+# See README.md and docs/project-plan.md. Copy secrets.yaml.example to
+# secrets.yaml (same folder) and fill it in.
+
+esphome:
+  name: TuneView
+  # JPEGDEC drags in bb_spi_lcd, which needs Arduino.h and can't build under
+  # ESP-IDF. We only use the decoder, so exclude it.
+  platformio_options:
+    lib_ignore:
+      - bb_spi_lcd
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: INFO   # Set to DEBUG for troubleshooting — logs decode timing/sizes
+
+# The http_album_art component is fetched from this repository when ESPHome
+# compiles, so nothing needs copying to Home Assistant except this YAML.
+# Replace YOUR_USER with your GitHub username, and pin `ref` to a release tag
+# (for example v1.0.0) once you've made one.
+external_components:
+  - source:
+      type: git
+      url: https://github.com/mikejsutherland/TuneView
+      ref: main
+    components: [http_album_art]
+    #refresh: always   # while developing; drop this (and use a tag) once stable
+
+  # Local (development only) copy to Home Assistant: config/esphome/components/
+  # - source:
+  #     type: local
+  #     path: components
+  #   components: [http_album_art]
+
+http_album_art:
+  id: album_art
+  target_width: 64
+  target_height: 64
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  services:
+    # Called directly by the HA automation with the raw entity_picture URL
+    # — no HA-side resize step needed, the ESP32 does the crop/scale itself.
+    - service: update_display
+      variables:
+        url: string
+      then:
+        - lambda: |-
+            id(album_art).set_url(url);
+            id(album_art).fetch_and_decode();
+            id(matrix).update();
+    - service: clear_display
+      then:
+        - lambda: |-
+            id(album_art).clear();
+            id(matrix).update();
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "TuneView Fallback"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+# Pin mapping verified against the real panel and board (docs/project-plan.md,
+# section 4). Field names match the ESPHome `hub75` schema (panel_width /
+# panel_height, *_pin suffix). Change the GPIOs if you wire it differently.
+display:
+  - platform: hub75
+    id: matrix
+    panel_width: 64
+    panel_height: 64
+    r1_pin: GPIO4
+    g1_pin: GPIO5
+    b1_pin: GPIO6
+    r2_pin: GPIO7
+    g2_pin: GPIO8
+    b2_pin: GPIO9
+    a_pin: GPIO15
+    b_pin: GPIO16
+    c_pin: GPIO17
+    # SILKSCREEN BUG, confirmed by continuity test: the pin printed "GND" on
+    # this connector (between C and CLK) does NOT connect to the panel's
+    # actual ground — it's an isolated signal, almost certainly the real D
+    # line with a mislabeled silkscreen (likely a copy-paste error from a
+    # 1/16-scan reference design). Wire GPIO21 there.
+    d_pin: GPIO21        # physically connects to the pin mislabeled "GND"
+    e_pin: GPIO18        # physically connects to the pin correctly labeled "E"
+    lat_pin: GPIO40
+    oe_pin: GPIO41
+    clk_pin: GPIO39
+    # Verify against your panel's actual driver chip (check PCB silkscreen) —
+    # FM6126A/ICN2038S is a common default for P3 panels.
+    shift_driver: FM6126A
+    brightness: 45
+    update_interval: never
+    lambda: |-
+      if (id(album_art).has_image()) {
+        for (int y = 0; y < 64; y++) {
+          for (int x = 0; x < 64; x++) {
+            it.draw_pixel_at(x, y, id(album_art).get_pixel(x, y));
+          }
+        }
+      } else {
+        it.fill(Color(0, 0, 0));
+      }

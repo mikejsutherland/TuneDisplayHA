@@ -69,4 +69,4 @@ Requires the **ESP-IDF** framework (not Arduino). Developed against ESPHome 2026
 
 JPEG decoding uses [`bitbank2/JPEGDEC`](https://github.com/bitbank2/JPEGDEC); the panel is driven by ESPHome's built-in `hub75` display component.
 
-No licence has been chosen for this repository yet. Add one before publishing if you want others to be able to reuse it.
+This repository is licensed under the MIT License.

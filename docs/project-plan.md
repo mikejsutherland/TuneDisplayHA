@@ -110,7 +110,7 @@ playback stops
 
 **Why a custom component instead of ESPHome's `online_image`:** when this project started, `online_image` decoded JPEGs at full resolution and only scaled when drawing (it passed a scale of 0 to JPEGDEC), so a large cover cost a full-size decode. The component asks JPEGDEC for a scaled decode instead and does the crop and downscale itself. (This was checked against the ESPHome source at the time and may have changed since.)
 
-**Tried and dropped:** doing the resize on Home Assistant (Pillow, then a 64×64 PNG fetched by `online_image`). It gave no visible improvement on the real panel. The files are kept in `alternatives/ha-side-rendering/`.
+**Tried and dropped:** doing the resize on Home Assistant (Pillow, then a 64×64 PNG fetched by `online_image`). It gave no visible improvement on the real panel or the time taken to render and display the image.
 
 ---
 

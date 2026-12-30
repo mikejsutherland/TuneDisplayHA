@@ -3,7 +3,7 @@
 # secrets.yaml (same folder) and fill it in.
 
 esphome:
-  name: TuneView
+  name: tuneview
   # JPEGDEC drags in bb_spi_lcd, which needs Arduino.h and can't build under
   # ESP-IDF. We only use the decoder, so exclude it.
   platformio_options:

@@ -217,6 +217,7 @@ void HttpAlbumArt::crop_and_scale_(int decoded_w, int decoded_h) {
       uint16_t rgb565 = ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
       this->final_buffer_[ty * this->target_w_ + tx] = rgb565;
     }
+    App.feed_wdt();
   }
 }
 

@@ -21,7 +21,7 @@ psram:
   speed: 80MHz
 
 logger:
-  level: INFO   # Set to DEBUG for troubleshooting — logs decode timing/sizes
+  level: DEBUG   # INFO or set to DEBUG for troubleshooting — logs decode timing/sizes
 
 # The http_album_art component is fetched from this repository when ESPHome
 # compiles, so nothing needs copying to Home Assistant except this YAML.
@@ -33,7 +33,7 @@ external_components:
       url: https://github.com/mikejsutherland/TuneView
       ref: main
     components: [http_album_art]
-    #refresh: always   # while developing; drop this (and use a tag) once stable
+    refresh: always   # while developing; drop this (and use a tag) once stable
 
   # Local (development only) copy to Home Assistant: config/esphome/components/
   # - source:

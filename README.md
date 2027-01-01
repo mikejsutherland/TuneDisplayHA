@@ -2,6 +2,8 @@
 
 TuneView shows the album art of a Home Assistant `media_player` on a 64×64 HUB75 LED matrix, driven by an ESP32-S3 running ESPHome. When playback starts or the artwork changes, Home Assistant sends the picture URL to the ESP32; the ESP32 downloads it, decodes and shrinks it, and draws it. When playback stops, the panel goes black.
 
+<img width="1280" height="656" alt="image" src="https://github.com/user-attachments/assets/d8843d35-93ec-42a5-af86-68b92665b51e" />
+
 Built and tested on one specific set of hardware (below). It works, with a few known rough edges (see [Status](#status)).
 
 ## How it works

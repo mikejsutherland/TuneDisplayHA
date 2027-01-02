@@ -9,6 +9,14 @@ esphome:
   platformio_options:
     lib_ignore:
       - bb_spi_lcd
+  # Re-apply the persisted brightness after a reboot (on_value does not
+  # necessarily fire when a restored number value is loaded).
+  on_boot:
+    then:
+      - hub75.set_brightness:
+          id: matrix
+          brightness: !lambda |-
+            return (uint8_t)(id(brightness).state * 255.0f / 100.0f);
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -78,6 +86,29 @@ wifi:
 
 captive_portal:
 
+# Brightness slider, exposed to Home Assistant as number.tuneview_brightness
+# (0-100%). The value is stored on the device (restore_value) and applied via
+# hub75.set_brightness, so no Home Assistant helper or automation is needed.
+# 0 turns the panel off at driver level; the current image is kept and
+# reappears when brightness is raised again.
+number:
+  - platform: template
+    name: "Brightness"
+    id: brightness
+    icon: "mdi:brightness-6"
+    min_value: 0
+    max_value: 100
+    step: 1
+    initial_value: 18        # 18% ≈ 45/255, the previous static default
+    restore_value: true
+    optimistic: true
+    on_value:
+      then:
+        - hub75.set_brightness:
+            id: matrix
+            brightness: !lambda |-
+              return (uint8_t)(x * 255.0f / 100.0f);
+
 # Pin mapping verified against the real panel and board (docs/project-plan.md,
 # section 4). Field names match the ESPHome `hub75` schema (panel_width /
 # panel_height, *_pin suffix). Change the GPIOs if you wire it differently.
@@ -108,6 +139,9 @@ display:
     # Verify against your panel's actual driver chip (check PCB silkscreen) —
     # FM6126A/ICN2038S is a common default for P3 panels.
     shift_driver: FM6126A
+    # Static fallback only: this option is not templatable in the installed
+    # ESPHome version. The restored number value is applied by on_boot
+    # (and on_value while running), so this only matters before boot completes.
     brightness: 45
     update_interval: never
     lambda: |-

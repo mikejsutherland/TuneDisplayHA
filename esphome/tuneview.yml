@@ -99,7 +99,7 @@ number:
     min_value: 0
     max_value: 100
     step: 1
-    initial_value: 18        # 18% ≈ 45/255, the previous static default
+    initial_value: 15        # 15% ≈ 38/255
     restore_value: true
     optimistic: true
     on_value:
@@ -142,7 +142,7 @@ display:
     # Static fallback only: this option is not templatable in the installed
     # ESPHome version. The restored number value is applied by on_boot
     # (and on_value while running), so this only matters before boot completes.
-    brightness: 45
+    brightness: 38           # 15% of 255, matching the number default
     update_interval: never
     lambda: |-
       if (id(album_art).has_image()) {

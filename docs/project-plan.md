@@ -125,7 +125,7 @@ playback stops
 | Shared 5V power with decoupling capacitors | Designed (§1a); fitting and load test still to confirm |
 | Polish and open questions | See *Next Steps* |
 
-Brightness control from Home Assistant is done: a template `number` in `esphome/tuneview.yml` exposes `number.tuneview_brightness` (0–100%, default 18%), stored on the device with `restore_value: true` and applied via `hub75.set_brightness` — no Home Assistant helper or automation needed. Ideas not started: a crossfade between album arts instead of a hard cut, and an enclosure or frame.
+Brightness control from Home Assistant is done: a template `number` in `esphome/tuneview.yml` exposes `number.tuneview_brightness` (0–100%, default 15%), stored on the device with `restore_value: true` and applied via `hub75.set_brightness` — no Home Assistant helper or automation needed. Ideas not started: a crossfade between album arts instead of a hard cut, and an enclosure or frame.
 
 ---
 
@@ -165,7 +165,7 @@ Two minor (non-blocking) reset-timing quirks on pins we are using: GPIO39 (`clk_
 - ~~Confirm actual scan rate~~ — **Resolved:** 1/32 scan, confirmed by panel height (64 rows) and the 5-address-line chip family.
 - ~~Confirm whether a separate level shifter is needed~~ — **Resolved:** No — the panel has an onboard `MW245BC` buffer (functionally a 74HCT245-style 3.3V/5V transceiver, marketed by its maker specifically for LED displays). Skip that purchase.
 - Confirm RGB vs RBG color order — still only resolvable by testing (not an upfront fact).
-- ~~Decide on brightness default~~ — **Resolved:** `number.tuneview_brightness` defaults to 18% (≈45/255) and is adjustable from Home Assistant; the value is stored on the device and re-applied on boot. P3 64×64 panels are very bright at full power, so treat 100% as a daytime-only setting.
+- ~~Decide on brightness default~~ — **Resolved:** `number.tuneview_brightness` defaults to 15% (≈38/255) and is adjustable from Home Assistant; the value is stored on the device and re-applied on boot. P3 64×64 panels are very bright at full power, so treat 100% as a daytime-only setting.
 - Confirm `shift_driver: FM6126A` is actually correct for this panel, vs. falling back to `GENERIC` — only resolvable once powered on.
 
 ---
@@ -174,7 +174,7 @@ Two minor (non-blocking) reset-timing quirks on pins we are using: GPIO39 (`clk_
 
 **Current firmware:** the on-device build (`esphome/TuneView.yaml` + the `components/http_album_art` component): JPEGDEC scaled decode, area-average downscale, then truncation to RGB565 (no dithering — see below). The pipeline is stable (PSRAM-backed buffers, correct scale flags and pixel format); the remaining complaints are banding and unreadable small text.
 
-**`bit_depth` (hub75 driver, untested on this panel):** not set in the current YAML, so the driver runs at its default of 8. Per the ESPHome docs it accepts 4–12; higher gives finer brightness steps at the cost of refresh rate and DMA memory. Try `bit_depth: 10` next to `shift_driver` in the `hub75` block (the `brightness` there is a static 45 fallback only — the installed ESPHome version does not allow it to be templated; the persisted value is applied by `on_boot`/`on_value`), and drop back to 8–9 if flicker or instability appears.
+**`bit_depth` (hub75 driver, untested on this panel):** not set in the current YAML, so the driver runs at its default of 8. Per the ESPHome docs it accepts 4–12; higher gives finer brightness steps at the cost of refresh rate and DMA memory. Try `bit_depth: 10` next to `shift_driver` in the `hub75` block (the `brightness` there is a static 38 fallback only — the installed ESPHome version does not allow it to be templated; the persisted value is applied by `on_boot`/`on_value`), and drop back to 8–9 if flicker or instability appears.
 
 **Known ceiling:** the component currently hands the driver colours already reduced to RGB565 (32 levels for red and blue, 64 for green). A higher `bit_depth` cannot add levels that aren't in the data, so it can only stop the driver losing more precision on its own side — expect a modest improvement at most. Keeping full 8-bit colour in the component instead of the RGB565 buffer is the change that would actually raise the ceiling (not done yet).
 
